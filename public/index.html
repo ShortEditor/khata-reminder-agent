@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Khata Reminder - WhatsApp credit agent</title>
+<style>
+  :root {
+    --ink: #10231c;
+    --muted: #5d6f68;
+    --line: #e2e8e5;
+    --bg: #f6f8f7;
+    --card: #ffffff;
+    --green: #0f7b53;
+    --green-soft: #e7f4ee;
+    --amber: #a86400;
+    --amber-soft: #fdf1dc;
+    --red: #a8322b;
+    --red-soft: #fbe9e7;
+    --grey-soft: #eef1f0;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: ui-sans-serif, -apple-system, "Segoe UI", Roboto, "Noto Sans Telugu", sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+  }
+  header {
+    background: var(--card);
+    border-bottom: 1px solid var(--line);
+    padding: 20px 32px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .logo {
+    width: 38px; height: 38px; border-radius: 10px;
+    background: var(--green); color: #fff; display: grid; place-items: center;
+    font-weight: 700; font-size: 18px;
+  }
+  h1 { font-size: 18px; margin: 0; letter-spacing: -0.01em; }
+  .sub { font-size: 13px; color: var(--muted); margin-top: 2px; }
+  .spacer { flex: 1; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 12px; padding: 5px 10px; border-radius: 999px;
+    background: var(--grey-soft); color: var(--muted); font-weight: 600;
+  }
+  main { padding: 24px 32px 60px; max-width: 1180px; margin: 0 auto; }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 20px; }
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px;
+  }
+  .card .label { font-size: 12px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
+  .card .value { font-size: 26px; font-weight: 700; margin-top: 6px; letter-spacing: -0.02em; }
+  .card .hint { font-size: 12px; color: var(--muted); margin-top: 4px; }
+  .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; }
+  button {
+    font: inherit; font-size: 13px; font-weight: 600; padding: 10px 16px; border-radius: 10px;
+    border: 1px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer;
+  }
+  button:hover { border-color: #c9d4cf; }
+  button.primary { background: var(--green); border-color: var(--green); color: #fff; }
+  button:disabled { opacity: 0.55; cursor: progress; }
+  table { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+  th, td { text-align: left; padding: 12px 14px; font-size: 13px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); background: #fbfcfc; }
+  tr:last-child td { border-bottom: none; }
+  .name { font-weight: 600; }
+  .phone { color: var(--muted); font-size: 12px; }
+  .amt { font-variant-numeric: tabular-nums; font-weight: 600; }
+  .tag { display: inline-block; font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 999px; }
+  .t-nudge { background: var(--green-soft); color: var(--green); }
+  .t-firm { background: var(--amber-soft); color: var(--amber); }
+  .t-escalate { background: var(--red-soft); color: var(--red); }
+  .t-none, .t-hold { background: var(--grey-soft); color: var(--muted); }
+  .reason { color: var(--muted); font-size: 12px; margin-top: 4px; max-width: 340px; }
+  .grid2 { display: grid; grid-template-columns: 1.35fr 1fr; gap: 16px; margin-top: 22px; }
+  h2 { font-size: 14px; margin: 0 0 12px; letter-spacing: -0.01em; }
+  .log { max-height: 320px; overflow: auto; font-size: 12.5px; line-height: 1.5; }
+  .log div { padding: 7px 0; border-bottom: 1px dashed var(--line); }
+  .log .err { color: var(--red); }
+  .log time { color: var(--muted); margin-right: 8px; font-variant-numeric: tabular-nums; }
+  .empty { color: var(--muted); font-size: 13px; }
+  .foot { margin-top: 26px; font-size: 12px; color: var(--muted); }
+  code { background: var(--grey-soft); padding: 1px 5px; border-radius: 5px; font-size: 12px; }
+  @media (max-width: 860px) {
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .grid2 { grid-template-columns: 1fr; }
+    main, header { padding-left: 16px; padding-right: 16px; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <div class="logo">K</div>
+    <div>
+      <h1>Khata Reminder</h1>
+      <div class="sub" id="sub">WhatsApp credit-reminder agent for small shops &middot; Kipps.AI CMS + WhatsApp agent</div>
+    </div>
+  </div>
+  <div class="spacer"></div>
+  <span class="pill" id="today">today</span>
+  <span class="pill" id="cycle">no cycle run yet</span>
+</header>
+
+<main>
+  <div class="stats">
+    <div class="card"><div class="label">Outstanding</div><div class="value" id="s-out">-</div><div class="hint">across open ledgers</div></div>
+    <div class="card"><div class="label">Overdue</div><div class="value" id="s-over">-</div><div class="hint">past the 15-day credit window</div></div>
+    <div class="card"><div class="label">Agent actions</div><div class="value" id="s-act">-</div><div class="hint">reminders + escalations planned</div></div>
+    <div class="card"><div class="label">Synced contacts</div><div class="value" id="s-sync">-</div><div class="hint">in Kipps CMS</div></div>
+  </div>
+
+  <div class="actions">
+    <button class="primary" data-step="cycle">Run daily cycle</button>
+    <button data-step="sync">1. Save to Kipps CMS</button>
+    <button data-step="remind">2. Send reminders</button>
+    <button data-step="followup">3. Follow-up sweep</button>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Customer</th><th>Balance</th><th>Due</th><th>Days overdue</th><th>Reminders</th><th>Agent decision</th><th>Kipps contact</th>
+      </tr>
+    </thead>
+    <tbody id="rows"></tbody>
+  </table>
+
+  <div class="grid2">
+    <div class="card">
+      <h2>Activity log</h2>
+      <div class="log" id="log"></div>
+    </div>
+    <div class="card">
+      <h2>How the agent decides</h2>
+      <div class="empty" style="line-height:1.7">
+        <div><span class="tag t-nudge">nudge</span> 1-7 days overdue, first reminder, in Telugu.</div>
+        <div style="margin-top:8px"><span class="tag t-firm">firm</span> 8-14 days overdue, second-stage reminder.</div>
+        <div style="margin-top:8px"><span class="tag t-escalate">escalate</span> 15+ days overdue or two reminders ignored: the shop owner gets the alert instead of the customer.</div>
+        <div style="margin-top:8px"><span class="tag t-hold">hold</span> the customer replied and promised a date.</div>
+        <div style="margin-top:8px"><span class="tag t-none">none</span> not due yet, already nudged this week, or settled.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot">
+    Steps: <code>SAVE</code> ledger into Kipps CMS contacts &rarr; <code>ACTION</code> reminder through the Kipps WhatsApp agent &rarr; <code>FOLLOW-UP</code> reply check and escalation.
+  </div>
+</main>
+
+<script>
+const money = (n) => '₹' + Number(n).toLocaleString('en-IN');
+let busy = false;
+
+function render(s) {
+  document.getElementById('today').textContent = 'today: ' + s.today;
+  document.getElementById('sub').textContent =
+    s.shop.name + ' · WhatsApp credit-reminder agent · Kipps.AI CMS + WhatsApp agent';
+  document.getElementById('s-out').textContent = money(s.totals.outstanding);
+  document.getElementById('s-over').textContent = s.totals.overdue;
+  const actions = s.rows.filter((r) => ['nudge', 'firm', 'escalate'].includes(r.decision.action)).length;
+  document.getElementById('s-act').textContent = actions;
+  document.getElementById('s-sync').textContent = s.rows.filter((r) => r.kippsContactId).length + '/' + s.rows.length;
+  document.getElementById('cycle').textContent = s.lastCycle
+    ? 'last cycle ' + new Date(s.lastCycle).toLocaleTimeString()
+    : 'no cycle run yet';
+
+  document.getElementById('rows').innerHTML = s.rows.map((r) => `
+    <tr>
+      <td><div class="name">${r.name}</div><div class="phone">${r.phone}</div></td>
+      <td class="amt">${r.balance > 0 ? money(r.balance) : '—'}</td>
+      <td>${r.dueDate || '—'}</td>
+      <td>${r.daysOverdue > 0 ? r.daysOverdue : '—'}</td>
+      <td>${r.remindersSent}</td>
+      <td>
+        <span class="tag t-${r.decision.action}">${r.decision.action}</span>
+        <div class="reason">${r.decision.reason}</div>
+      </td>
+      <td>${r.kippsContactId ? '<span class="tag t-nudge">synced</span>' : '<span class="tag t-none">not synced</span>'}</td>
+    </tr>`).join('');
+
+  document.getElementById('log').innerHTML = s.log.length
+    ? s.log.map((l) => `<div class="${l.level === 'error' ? 'err' : ''}"><time>${new Date(l.at).toLocaleTimeString()}</time>[${l.step}] ${l.message}</div>`).join('')
+    : '<div class="empty">Nothing yet. Run the daily cycle.</div>';
+}
+
+async function refresh() {
+  const s = await (await fetch('/api/state')).json();
+  render(s);
+}
+
+async function run(step) {
+  if (busy) return;
+  busy = true;
+  document.querySelectorAll('button').forEach((b) => (b.disabled = true));
+  try {
+    const res = await fetch('/api/run?step=' + step, { method: 'POST' });
+    const body = await res.json();
+    if (body.state) render(body.state);
+    if (!body.ok) alert('Step failed: ' + body.error);
+  } finally {
+    busy = false;
+    document.querySelectorAll('button').forEach((b) => (b.disabled = false));
+  }
+}
+
+document.querySelectorAll('button[data-step]').forEach((b) =>
+  b.addEventListener('click', () => run(b.dataset.step)),
+);
+refresh();
+setInterval(refresh, 15000);
+</script>
+</body>
+</html>

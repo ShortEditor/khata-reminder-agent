@@ -1,0 +1,73 @@
+{
+  "shop": {
+    "name": "Sri Ravi Kirana Store",
+    "owner": "Ravi Kumar",
+    "ownerPhone": "+919160068402",
+    "language": "te"
+  },
+  "today": "2026-12-23",
+  "customers": [
+    {
+      "id": "c1",
+      "name": "Suresh Babu",
+      "phone": "+919000000001",
+      "entries": [
+        { "date": "2026-12-05", "type": "credit", "amount": 1200, "note": "Rice bag 25kg + oil" },
+        { "date": "2026-12-10", "type": "payment", "amount": 200, "note": "Part payment" }
+      ],
+      "remindersSent": 0,
+      "lastReminderAt": null,
+      "lastReply": null,
+      "promisedDate": null
+    },
+    {
+      "id": "c2",
+      "name": "Lakshmi Devi",
+      "phone": "+919000000002",
+      "entries": [
+        { "date": "2026-11-28", "type": "credit", "amount": 2500, "note": "Monthly grocery" }
+      ],
+      "remindersSent": 1,
+      "lastReminderAt": "2026-12-16",
+      "lastReply": null,
+      "promisedDate": null
+    },
+    {
+      "id": "c3",
+      "name": "Anjaneyulu",
+      "phone": "+919000000003",
+      "entries": [
+        { "date": "2026-12-18", "type": "credit", "amount": 800, "note": "Sugar + tea powder" }
+      ],
+      "remindersSent": 0,
+      "lastReminderAt": null,
+      "lastReply": null,
+      "promisedDate": null
+    },
+    {
+      "id": "c4",
+      "name": "Mallesh",
+      "phone": "+919000000004",
+      "entries": [
+        { "date": "2026-11-15", "type": "credit", "amount": 1500, "note": "Atta + dal" },
+        { "date": "2026-12-01", "type": "payment", "amount": 1500, "note": "Settled by UPI" }
+      ],
+      "remindersSent": 1,
+      "lastReminderAt": "2026-11-30",
+      "lastReply": null,
+      "promisedDate": null
+    },
+    {
+      "id": "c5",
+      "name": "Padma",
+      "phone": "+919000000005",
+      "entries": [
+        { "date": "2026-11-10", "type": "credit", "amount": 3000, "note": "Festival stock" }
+      ],
+      "remindersSent": 2,
+      "lastReminderAt": "2026-12-14",
+      "lastReply": null,
+      "promisedDate": null
+    }
+  ]
+}
