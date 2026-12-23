@@ -81,7 +81,17 @@ WhatsApp templates used (created and approved in the Kipps / Meta console):
  └──────────────────────────┘
 ```
 
+![Khata Reminder architecture](docs/architecture.png)
+
 See [`docs/architecture.md`](docs/architecture.md) for the sequence of a single daily cycle.
+
+The agent's dashboard, after one daily cycle:
+
+![Dashboard](docs/shot-after.png)
+
+And the same run inside Kipps CMS, where the API created the contacts with their tags:
+
+![Kipps contacts](docs/kipps-contacts.png)
 
 ## Running it
 
