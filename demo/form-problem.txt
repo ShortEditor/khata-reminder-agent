@@ -1,0 +1,3 @@
+Small kirana shops run credit on paper. The shopkeeper has to remember who owes what and since when, decide how firmly to ask, send the message, and notice who replied, so chasing the money gets postponed until it is awkward.
+
+Khata Reminder turns that into an automated evening cycle. The shop's ledger is saved into Kipps CMS contacts, an agent decides per customer whether to stay quiet, nudge, send a firmer reminder or escalate to the shop owner, sends it on WhatsApp through the Kipps WhatsApp agent, and follows up on replies. Settled ledgers close themselves, a promised date is respected until it passes, and a customer who ignores two reminders stops being chased by the bot and goes to the owner instead.

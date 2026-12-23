@@ -140,6 +140,10 @@ Verified against the live Kipps API on 23 December 2026:
 - **Step 3 (FOLLOW-UP) works** on the conversation endpoint and correctly reports that there are no
   conversations while no number is connected.
 
+Kipps support, asked about the block on 23 December, replied that a voice agent can be used instead of the
+WhatsApp agent. The same three steps would run through a Kipps voice agent with the CMS half unchanged; a
+voice agent needs its own phone integration, which this organisation does not have yet either.
+
 ## Telugu support
 
 The shop-facing text is Telugu: reminder templates (`khata_nudge_te`, `khata_firm_te`) take Telugu variable

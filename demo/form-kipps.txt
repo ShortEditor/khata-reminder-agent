@@ -1,0 +1,11 @@
+Kipps CMS (Contacts) is the system of record. Every customer is upserted through POST/PATCH /api/v1/contacts/contacts/ with tags (khata, khata-overdue, khata-escalated, khata-settled, khata-replied) and custom fields (Outstanding (INR), Days overdue, Reminders sent, Last reminder, Ledger status, Agent next action). The custom fields and tags are created on first run through /api/v1/contacts/custom-fields/ and /api/v1/contacts/tags/, so a new shop gets its schema automatically.
+
+The WhatsApp agent does the sending: POST /integrations/whatsapp-agent/send-template/ with approved templates. khata_nudge_te and khata_firm_te are Telugu, for the customer; khata_owner_escalation is English, for the shop owner.
+
+Follow-up uses GET /integrations/whatsapp-conversation-by-number/ to see who replied, then writes the result back onto the same contact, so the CRM always shows who was contacted, when, and what happened next.
+
+One run is three automated steps: SAVE into the CMS, ACTION through the WhatsApp agent, FOLLOW-UP on replies and escalation.
+
+Status as built: the CMS half runs end to end against the live Kipps API today (five contacts created with their tags and ledger fields). This Kipps organisation has no WhatsApp number connected yet, so send-template currently returns 402 and the agent records that refusal per customer in the dashboard and on the contact instead of claiming delivery. Connecting a number and approving the templates makes the same send call deliver the Telugu reminders with no code change.
+
+Kipps support, asked about the block on 23 December, replied that a voice agent can be used instead of the WhatsApp agent. The same three steps would run through a voice agent with the CMS half unchanged; a voice agent needs its own phone integration, which this organisation does not have yet either.
